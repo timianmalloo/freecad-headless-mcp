@@ -10,6 +10,6 @@
     "QT_QPA_PLATFORM": "offscreen",
     "DEBIAN_FRONTEND": "noninteractive"
   },
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends freecad xvfb && curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv sync --frozen --no-dev || ~/.local/bin/uv sync --no-dev",
+  "postCreateCommand": "if [ ! -f pyproject.toml ]; then git clone https://github.com/timianmalloo/freecad-headless-mcp.git .; fi && sudo apt-get update && sudo apt-get install -y --no-install-recommends freecad xvfb && curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv sync --frozen --no-dev || ~/.local/bin/uv sync --no-dev",
   "remoteUser": "vscode"
 }
